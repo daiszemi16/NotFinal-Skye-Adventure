@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="description" content="Skye Adventure - a Flappy Bird game. Press SPACE to flap." />
+    <meta name="theme-color" content="#000000" />
+    <title>Skye Adventure</title>
+    <link rel="icon" type="image/png" href="./src/icon.png" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="game-container">
+      <canvas id="game" width="288" height="512" aria-label="Skye Adventure game"></canvas>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+    <script>
+      // If the game did not start, the file was probably opened directly (file://) instead of through a server.
+      setTimeout(function () {
+        if (document.body.dataset.ready) return;
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:16px/1.5 system-ui,sans-serif;color:#fff;background:#000';
+        d.innerHTML = '<div>Open this page through a server:<br>use the <b>Show Preview</b> button (Live Preview extension),<br>or run <code>npm install</code> + <code>npm run dev</code><br>and open <b>http://localhost:5173</b></div>';
+        document.body.appendChild(d);
+      }, 3000);
+    </script>
+  </body>
+</html>

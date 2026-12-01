@@ -1,0 +1,15 @@
+PREVIEW index.html (no install needed)
+  Install the "Live Preview" extension (Microsoft) -> open flappy-bird-main/index.html
+  -> click the "Show Preview" button (top-right of the editor) or right-click the file > Show Preview.
+
+LIVE PREVIEW WITH HOT RELOAD (Vite)
+  cd flappy-bird-main
+  npm install
+  npm run dev          (then Simple Browser: Show -> http://localhost:5173)
+
+RUN main.py (Pygame version)
+  pip install pygame   (or: pip install -r flappy-bird-main/requirements.txt)
+  Open main.py -> click the Run (triangle) button, or press F5 -> "Run main.py (Pygame)".
+  (Needs the Python extension + a selected interpreter: Ctrl+Shift+P > Python: Select Interpreter)
+
+DEPLOY: push to GitHub, import in Vercel, Root Directory = flappy-bird-main
