@@ -17,6 +17,13 @@ const COLUMN_INTERVAL_MS = 1500;
 const STEP_MS = 1000 / configs.FPS;
 const TAP_RESTART_DELAY_MS = 500;
 
+function getBgName(value) {
+  if (value >= 16) return 'galaxy_background';
+  if (value >= 11) return 'night_background';
+  if (value >= 6) return 'sunset_background';
+  return 'day_background';
+}
+
 // Port of main.py. Returns a `destroy` function so hot reloads can swap the game cleanly.
 async function startGame(canvas) {
   const screen = canvas.getContext('2d');
@@ -28,6 +35,7 @@ async function startGame(canvas) {
   let gameover = false;
   let gamestarted = false;
   let gameoverAt = 0;
+  let currentBg = 'day_background';
 
   let columnTimer = null; // ms accumulated since the timer started, null = stopped
   const events = []; // like pygame's event queue
@@ -121,6 +129,7 @@ async function startGame(canvas) {
           gameover = false;
           gamestarted = false;
           sprites.empty();
+          currentBg = 'day_background';
           retryButton = null;
           canvas.style.cursor = 'default';
           [bird, gameStartMessage, score, coinCounter] = createSprites();
@@ -159,6 +168,16 @@ async function startGame(canvas) {
       if (sprite instanceof Column && sprite.isPassed()) {
         score.value += 1;
         assets.playAudio('point');
+
+        const newBg = getBgName(score.value);
+        if (newBg !== currentBg) {
+          currentBg = newBg;
+          for (const s of sprites.sprites()) {
+            if (s instanceof Background) {
+              s.image = assets.getSprite(newBg);
+            }
+          }
+        }
       }
     }
   }

@@ -9,7 +9,7 @@ class Background(pygame.sprite.Sprite):
     def __init__(self, index, *groups):
         super().__init__()
         self._layer = Layer.BACKGROUND
-        self.image = assets.get_sprite("background")
+        self.image = pygame.transform.scale(assets.get_sprite("day_background"), (configs.SCREEN_WIDTH, configs.SCREEN_HEIGHT))
         self.rect = self.image.get_rect(topleft=(configs.SCREEN_WIDTH * index, 0))
 
         self.add(*groups)

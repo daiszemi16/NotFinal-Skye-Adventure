@@ -34,6 +34,19 @@ assets.load_audios()
 sprites = pygame.sprite.LayeredUpdates()
 
 
+def get_bg_name(value):
+    if value >= 16:
+        return "galaxy_background"
+    if value >= 11:
+        return "night_background"
+    if value >= 6:
+        return "sunset_background"
+    return "day_background"
+
+
+current_bg = "day_background"
+
+
 def create_sprites():
     Background(0, sprites)
     Background(1, sprites)
@@ -62,6 +75,7 @@ while running:
                 gameover = False
                 gamestarted = False
                 sprites.empty()
+                current_bg = "day_background"
                 bird, game_start_message, score, coin_counter = create_sprites()
 
         if not gameover:
@@ -92,6 +106,13 @@ while running:
         if type(sprite) is Column and sprite.is_passed():
             score.value += 1
             assets.play_audio("point")
+
+            new_bg = get_bg_name(score.value)
+            if new_bg != current_bg:
+                current_bg = new_bg
+                for s in sprites:
+                    if type(s) is Background:
+                        s.image = pygame.transform.scale(assets.get_sprite(new_bg), (configs.SCREEN_WIDTH, configs.SCREEN_HEIGHT))
 
     pygame.display.flip()
     clock.tick(configs.FPS)

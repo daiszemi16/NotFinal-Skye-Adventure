@@ -1,3 +1,5 @@
+import * as configs from './configs.js';
+
 // Loads the same files from ./assets that the Pygame version uses.
 // Plain `new URL(..., import.meta.url)` works in the browser directly (Live Preview / Live Server)
 // and Vite also understands it for hashing/bundling on `npm run build` (Vercel).
@@ -16,7 +18,10 @@ const spriteUrls = {
   'coin-1': new URL('../assets/sprites/coin-1.png', import.meta.url).href,
   'coin-2': new URL('../assets/sprites/coin-2.png', import.meta.url).href,
   'coin-3': new URL('../assets/sprites/coin-3.png', import.meta.url).href,
-  'background': new URL('../assets/sprites/background.png', import.meta.url).href,
+  'day_background': new URL('../assets/sprites/day_background.png', import.meta.url).href,
+  'sunset_background': new URL('../assets/sprites/sunset_background.png', import.meta.url).href,
+  'night_background': new URL('../assets/sprites/night_background.png', import.meta.url).href,
+  'galaxy_background': new URL('../assets/sprites/galaxy_background.png', import.meta.url).href,
   'floor': new URL('../assets/sprites/floor.png', import.meta.url).href,
   'gameover': new URL('../assets/sprites/gameover.png', import.meta.url).href,
   'message': new URL('../assets/sprites/message.png', import.meta.url).href,
@@ -52,7 +57,17 @@ function loadImage(url) {
 export async function loadSprites() {
   await Promise.all(
     Object.entries(spriteUrls).map(async ([name, url]) => {
-      sprites[name] = await loadImage(url);
+      const img = await loadImage(url);
+      if (name.endsWith('_background')) {
+        // Scale the full background down to the game size so the whole picture is visible.
+        const c = document.createElement('canvas');
+        c.width = configs.SCREEN_WIDTH;
+        c.height = configs.SCREEN_HEIGHT;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        sprites[name] = await loadImage(c.toDataURL());
+      } else {
+        sprites[name] = img;
+      }
     }),
   );
 }

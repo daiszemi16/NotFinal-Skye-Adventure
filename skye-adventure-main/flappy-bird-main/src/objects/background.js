@@ -7,7 +7,7 @@ export class Background extends Sprite {
   constructor(index, ...groups) {
     super();
     this._layer = Layer.BACKGROUND;
-    this.image = assets.getSprite('background');
+    this.image = assets.getSprite('day_background')
     this.rect = getRect(this.image, { topleft: [configs.SCREEN_WIDTH * index, 0] });
 
     this.add(...groups);
