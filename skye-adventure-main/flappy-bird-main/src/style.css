@@ -35,3 +35,54 @@ body {
   -webkit-tap-highlight-color: transparent;
   outline: none;
 }
+
+#help-btn {
+  position: fixed;
+  z-index: 10;
+  display: none; /* main.js shows it on the start screen only */
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font: bold 36px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#help-btn:hover { background: rgba(0, 0, 0, 0.7); }
+
+#help-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+#help-modal.open { display: flex; }
+
+.help-card {
+  width: min(320px, 88vw);
+  padding: 20px;
+  border-radius: 16px;
+  background: #333c4e;
+  color: #fff;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+.help-card h2 { margin: 0 0 10px; text-align: center; }
+.help-card ul { margin: 0 0 16px; padding-left: 20px; }
+.help-card button {
+  display: block;
+  margin: 0 auto;
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #73bf2e;
+  color: #fff;
+  font: bold 15px system-ui, sans-serif;
+  cursor: pointer;
+}

@@ -20,9 +20,9 @@ const STEP_MS = 1000 / configs.FPS;
 const TAP_RESTART_DELAY_MS = 500;
 
 function getBgName(value) {
-  if (value >= 16) return 'galaxy_background';
-  if (value >= 11) return 'night_background';
-  if (value >= 6) return 'sunset_background';
+  if (value >= 31) return 'galaxy_background';
+  if (value >= 21) return 'night_background';
+  if (value >= 11) return 'sunset_background';
   return 'day_background';
 }
 
@@ -61,6 +61,7 @@ async function startGame(canvas) {
     if (e.code === 'Space' || e.key === ' ') {
       e.preventDefault();
       if (e.repeat) return;
+      if (helpModal.classList.contains('open')) return;
       assets.unlockAudio();
       events.push({ type: 'keydown', key: 'space' });
     } else if (e.code === 'Escape' || e.key === 'Escape') {
@@ -119,6 +120,34 @@ async function startGame(canvas) {
     const overButton = gameover && retryButton && retryButton.contains(toCanvasPoint(e));
     canvas.style.cursor = overButton ? 'pointer' : 'default';
   }
+
+    // ---- "How to play" button ---------------------------------------------------
+  const helpBtn = document.getElementById('help-btn');
+  const helpModal = document.getElementById('help-modal');
+  const helpClose = document.getElementById('help-close');
+
+  // Keep the button in the top-right corner of the canvas, whatever the window size.
+  function positionHelpBtn() {
+    const box = canvas.getBoundingClientRect();
+    helpBtn.style.left = `${box.right - 70}px`;
+    helpBtn.style.top = `${box.top + 10}px`;
+  }
+  function openHelp() {
+    helpModal.classList.add('open');
+  }
+  function closeHelp() {
+    helpModal.classList.remove('open');
+    helpBtn.blur();
+  }
+  function onModalClick(e) {
+    if (e.target === helpModal) closeHelp();
+  }
+
+  helpBtn.addEventListener('click', openHelp);
+  helpClose.addEventListener('click', closeHelp);
+  helpModal.addEventListener('click', onModalClick);
+  window.addEventListener('resize', positionHelpBtn);
+  positionHelpBtn();
 
   window.addEventListener('keydown', onKeyDown);
   canvas.addEventListener('pointerdown', onPointerDown);
@@ -210,6 +239,7 @@ async function startGame(canvas) {
     screen.fillStyle = '#000';
     screen.fillRect(0, 0, configs.SCREEN_WIDTH, configs.SCREEN_HEIGHT);
     sprites.draw(screen);
+    helpBtn.style.display = !gamestarted && !gameover ? 'flex' : 'none';
   }
 
   // ---- fixed 60 FPS timestep, independent of the monitor's refresh rate ------
@@ -245,6 +275,11 @@ async function startGame(canvas) {
     running = false;
     cancelAnimationFrame(rafId);
     window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('resize', positionHelpBtn);
+    helpBtn.removeEventListener('click', openHelp);
+    helpClose.removeEventListener('click', closeHelp);
+    helpModal.removeEventListener('click', onModalClick);
+    helpBtn.style.display = 'none';
     canvas.removeEventListener('pointerdown', onPointerDown);
     canvas.removeEventListener('pointermove', onPointerMove);
   };

@@ -16,6 +16,21 @@
     <main id="game-container">
       <canvas id="game" width="288" height="512" aria-label="Skye Adventure game"></canvas>
     </main>
+        <button id="help-btn" aria-label="Game mechanics">?</button>
+    <div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="help-card">
+        <h2 id="help-title">How to Play</h2>
+        <ul>
+          <li>Tap, click or press <b>SPACE</b> to flap.</li>
+          <li>Pick your bird with the <b>◀ ▶</b> arrows on the start screen.</li>
+          <li>Fly through the pipes: <b>+1 score</b> each.</li>
+          <li>Grab the coins for your coin count.</li>
+          <li>The sky changes at <b>21</b>, <b>31</b> and <b>51</b> points.</li>
+          <li>Crashed? Hit <b>Retry</b> (or ESC) to try again.</li>
+        </ul>
+        <button id="help-close">Got it!</button>
+      </div>
+    </div>
     <script type="module" src="./src/main.js"></script>
     <script>
       // If the game did not start, the file was probably opened directly (file://) instead of through a server.

@@ -35,11 +35,11 @@ sprites = pygame.sprite.LayeredUpdates()
 
 
 def get_bg_name(value):
-    if value >= 16:
+    if value >= 31:
         return "galaxy_background"
-    if value >= 11:
+    if value >= 21:
         return "night_background"
-    if value >= 6:
+    if value >= 11:
         return "sunset_background"
     return "day_background"
 
