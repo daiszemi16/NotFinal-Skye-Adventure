@@ -11,6 +11,8 @@ import { GameOverMessage } from './objects/gameover_message.js';
 import { GameStartMessage } from './objects/gamestart_message.js';
 import { RetryButton } from './objects/retry_button.js';
 import { Score } from './objects/score.js';
+import { SkinPicker } from './objects/skin_picker.js'; // NEW
+import { cycleSkin } from './bird_skins.js'; // NEW
 
 
 const COLUMN_INTERVAL_MS = 1500;
@@ -48,10 +50,10 @@ async function startGame(canvas) {
     new Floor(0, sprites);
     new Floor(1, sprites);
 
-      return [new Bird(sprites), new GameStartMessage(sprites), new Score(sprites), new CoinCounter(sprites)];
+      return [new Bird(sprites), new GameStartMessage(sprites), new Score(sprites), new CoinCounter(sprites), new SkinPicker(sprites)]; // CHANGED (added SkinPicker)
   }
 
-     let [bird, gameStartMessage, score, coinCounter] = createSprites();
+     let [bird, gameStartMessage, score, coinCounter, skinPicker] = createSprites(); // CHANGED (added skinPicker)
      let retryButton = null;
 
   // ---- input -------------------------------------------------------------
@@ -64,7 +66,19 @@ async function startGame(canvas) {
     } else if (e.code === 'Escape' || e.key === 'Escape') {
       if (e.repeat) return;
       events.push({ type: 'keydown', key: 'escape' });
+    } else if (e.code === 'ArrowLeft') { // NEW
+      e.preventDefault();
+      if (!e.repeat) changeSkin(-1);
+    } else if (e.code === 'ArrowRight' || e.code === 'KeyC') { // NEW
+      e.preventDefault();
+      if (!e.repeat) changeSkin(1);
     }
+  }
+
+  // NEW: pick another bird color. Works on the start screen and while playing.
+  function changeSkin(delta) {
+    bird.setSkin(cycleSkin(delta));
+    skinPicker.refresh();
   }
 
     // Converts a mouse/touch position to the game's 288x512 canvas coordinates.
@@ -90,6 +104,12 @@ async function startGame(canvas) {
         events.push({ type: 'keydown', key: 'escape' });
       }
     } else {
+      // NEW: on the start screen, tapping the < > arrows changes the color instead of starting the game.
+      const arrow = !gamestarted ? skinPicker.hitArrow(toCanvasPoint(e)) : 0;
+      if (arrow !== 0) {
+        changeSkin(arrow);
+        return;
+      }
       events.push({ type: 'keydown', key: 'space' });
     }
   }
@@ -116,13 +136,14 @@ async function startGame(canvas) {
 
     for (const event of events.splice(0)) {
       if (event.type === 'column_create') {
-        const column = new Column(sprites);
+        const column = new Column(currentBg, sprites);
         new Coin(column, sprites);
       }
       if (event.type === 'keydown') {
         if (event.key === 'space' && !gamestarted && !gameover) {
           gamestarted = true;
           gameStartMessage.kill();
+          skinPicker.kill(); // NEW: hide the picker once the game starts
           columnTimer = 0;
         }
         if (event.key === 'escape' && gameover) {
@@ -132,7 +153,7 @@ async function startGame(canvas) {
           currentBg = 'day_background';
           retryButton = null;
           canvas.style.cursor = 'default';
-          [bird, gameStartMessage, score, coinCounter] = createSprites();
+          [bird, gameStartMessage, score, coinCounter, skinPicker] = createSprites(); // CHANGED (added skinPicker)
         }
       }
 
@@ -175,6 +196,9 @@ async function startGame(canvas) {
           for (const s of sprites.sprites()) {
             if (s instanceof Background) {
               s.image = assets.getSprite(newBg);
+            }
+            if (s instanceof Column) {
+              s.setTheme(newBg); // pipes change together with the background
             }
           }
         }

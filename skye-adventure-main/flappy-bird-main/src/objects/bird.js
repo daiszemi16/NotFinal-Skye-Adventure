@@ -2,6 +2,7 @@ import * as assets from '../assets.js';
 import * as configs from '../configs.js';
 import { Layer } from '../layer.js';
 import { Sprite, getRect, maskFromSurface, maskOverlap } from '../sprite.js';
+import { getSelectedSkin, getSkinFrames } from '../bird_skins.js';
 import { Column } from './column.js';
 import { Floor } from './floor.js';
 
@@ -10,11 +11,9 @@ export class Bird extends Sprite {
     super();
     this._layer = Layer.PLAYER;
 
-    this.images = [
-      assets.getSprite('redbird-upflap'),
-      assets.getSprite('redbird-midflap'),
-      assets.getSprite('redbird-downflap'),
-    ];
+    // [up, mid, down] frames of the color the player picked
+    this._frames = getSkinFrames(getSelectedSkin());
+    this.images = [...this._frames];
 
     this.image = this.images[0];
     this.rect = getRect(this.image, { topleft: [-50, 50] });
@@ -24,6 +23,15 @@ export class Bird extends Sprite {
     this.flap = 0;
 
     this.add(...groups);
+  }
+
+  // Switch color on the fly (works before and during play). The wing animation
+  // keeps its place, and the collision mask stays the same because the shape is identical.
+  setSkin(index) {
+    const newFrames = getSkinFrames(index);
+    this.images = this.images.map((img) => newFrames[this._frames.indexOf(img)]);
+    this._frames = newFrames;
+    this.image = this.images[0];
   }
 
   update() {
