@@ -6,7 +6,10 @@
   "description": "Skye Adventure - a Flappy Bird game (Pygame original + web build for live preview and Vercel).",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=18.0.0"
+    "node": "22.x"
+  },
+  "allowScripts": {
+    "esbuild": true
   },
   "scripts": {
     "dev": "vite",
